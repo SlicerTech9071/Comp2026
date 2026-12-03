@@ -8,6 +8,7 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 
+import edu.wpi.first.math.filter.SlewRateLimiter;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.hopperConstants;
 
@@ -39,7 +40,8 @@ public class HopperSubsystem extends SubsystemBase{
         expansionConfigRight = new SparkMaxConfig();
 
         hopperIndexerConfigTop
-        .idleMode(IdleMode.kCoast);
+        .idleMode(IdleMode.kCoast)
+        .openLoopRampRate(0.5);
         hopperIndexerConfigBottom
         .idleMode(IdleMode.kCoast);
 
@@ -64,7 +66,7 @@ public class HopperSubsystem extends SubsystemBase{
 
     public void runExpansionMotors(boolean foward) {
         int direction = foward ? 1 : -1;
-        expansionMotorLeft.set(-1*hopperConstants.hopperSpeed * direction);
+        expansionMotorLeft.set(hopperConstants.hopperSpeed * direction);
         expansionMotorRight.set(hopperConstants.hopperSpeed * direction);
     }
 
@@ -73,9 +75,9 @@ public class HopperSubsystem extends SubsystemBase{
         expansionMotorRight.setVoltage(voltage);
     }
 
-    public void runIndexer(double speed) {
+    public void runIndexer(double speed, double beltSpeed) {
         hopperIndexerMotorTop.set(speed);
-        hopperIndexerMotorBottom.set(-1*speed);
+        hopperIndexerMotorBottom.set(-beltSpeed);
     }
 
     public void stopIndexer() {

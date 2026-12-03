@@ -90,7 +90,6 @@ public class ShooterSubsystem extends SubsystemBase {
         // turningPID.setTolerance(ShooterConstants.turningError);
         // hoodMotorPID.setTolerance(ShooterConstants.hoodError);
 
-        SmartDashboard.putData("FlyWheelPid",flyWheelPID);
     }
 
     //Finds the distance away from and fidicual the limelight finds
@@ -183,7 +182,6 @@ public class ShooterSubsystem extends SubsystemBase {
     @Override
     public void periodic() {
         SmartDashboard.putNumber("Distance", yDistanceToFidicual(LimelightHelpers.getTYNC(""), 0.457));
-        SmartDashboard.putNumber("FlyWheel RPM", flyWheelEncoder.getVelocity());
     }
     //Returns robot angle
     public Angle getAngle() {

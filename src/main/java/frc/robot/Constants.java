@@ -83,14 +83,14 @@ public final class Constants {
   public static final class OIConstants {
     public static final int kDriverControllerPort = 0;
     public static final int kOperatorControllerPort = 1;
-    public static final double kDriveDeadband = 0.05;
+    public static final double kDriveDeadband = 0.025;
   }
 
   public static final class AutoConstants {
     public static final double kMaxSpeedMetersPerSecond = 3;
-    public static final double kMaxAccelerationMetersPerSecondSquared = 3;
+    public static final double kMaxAccelerationMetersPerSecondSquared = 2.6;
     public static final double kMaxAngularSpeedRadiansPerSecond = Math.PI;
-    public static final double kMaxAngularSpeedRadiansPerSecondSquared = Math.PI;
+    public static final double kMaxAngularSpeedRadiansPerSecondSquared = Math.PI/2;
 
     public static final double kPXController = 1;
     public static final double kPYController = 1;
@@ -138,7 +138,7 @@ public final class Constants {
     public static final int expansionMotorLeftid = 9;
     public static final int expansionMotorRightid = 10;
 
-    public static final double hopperSpeed = 0.1;
+    public static final double hopperSpeed = 0.25;
     public static final double hopperHoldVoltage = 0.1;
   }
 
@@ -161,4 +161,3 @@ public final class Constants {
     }
   }
 }
-

@@ -11,9 +11,22 @@
           }
         },
         {
-          "type": "named",
+          "type": "parallel",
           "data": {
-            "name": "runShooter"
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "runFlyWheel"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "RunIndexer"
+                }
+              }
+            ]
           }
         }
       ]

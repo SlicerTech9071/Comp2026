@@ -1,12 +1,16 @@
 package frc.robot.commands;
 
+import java.util.function.BooleanSupplier;
+
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.HopperSubsystem;
 
 public class ExpandTest extends Command{
     HopperSubsystem hopper;
-    public ExpandTest(HopperSubsystem hopper) {
+    BooleanSupplier foward;
+    public ExpandTest(HopperSubsystem hopper,BooleanSupplier foward) {
         this.hopper = hopper;
+        this.foward = foward;
         addRequirements(hopper);
     }
 
@@ -15,7 +19,7 @@ public class ExpandTest extends Command{
 
     @Override
     public void execute() {
-        hopper.runExpansionMotors(true);
+        hopper.runExpansionMotors(foward.getAsBoolean());
     }
 
     @Override
