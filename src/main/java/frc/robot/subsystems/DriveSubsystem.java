@@ -15,7 +15,9 @@ import com.studica.frc.AHRS;
 import com.studica.frc.AHRS.NavXComType;
 
 import edu.wpi.first.hal.HAL;
+import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
@@ -24,10 +26,13 @@ import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj.DriverStation;
+import frc.robot.LimelightHelpers;
 import frc.robot.Constants.DriveConstants;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class DriveSubsystem extends SubsystemBase {
+  private PIDController CenterPID = new PIDController(0.1,0.1,0.1);
+
   // Create MAXSwerveModules
   private final MAXSwerveModule m_frontLeft = new MAXSwerveModule(
       DriveConstants.kFrontLeftDrivingCanId,
@@ -66,6 +71,10 @@ public class DriveSubsystem extends SubsystemBase {
   RobotConfig config;
       /** Creates a new DriveSubsystem. */
   public DriveSubsystem() {
+    LimelightHelpers.setCameraPose_RobotSpace("", 0,0,0,0,0,0);
+    
+    CenterPID.setSetpoint(0);
+
     // Usage reporting for MAXSwerve template
     HAL.report(tResourceType.kResourceType_RobotDrive, tInstances.kRobotDriveSwerve_MaxSwerve);
   
@@ -244,5 +253,13 @@ public class DriveSubsystem extends SubsystemBase {
    */
   public double getTurnRate() {
     return m_gyro.getRate() * (DriveConstants.kGyroReversed ? -1.0 : 1.0);
+  }
+
+  public void center() {
+    Pose3d TargetPos = LimelightHelpers.getTargetPose3d_CameraSpace("");
+    double DriveSpeed = CenterPID.calculate(TargetPos.getX());
+    SmartDashboard.putNumber("AprilTag", TargetPos.getX());
+    SmartDashboard.putNumber("CenterValue", DriveSpeed);
+    //this.drive(DriveSpeed, 0, 0, true);
   }
 }

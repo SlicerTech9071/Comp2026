@@ -88,6 +88,7 @@ public class RobotContainer {
   }
   private void configureButtonBindings() {
     m_driverController.x().whileTrue(new RunCommand(()->m_robotDrive.zeroHeading(), m_robotDrive));
+    m_driverController.a().whileTrue(new RunCommand(()->m_robotDrive.center(), m_robotDrive));
   }
 
   private void configureOperator() {
